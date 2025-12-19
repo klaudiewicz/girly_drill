@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌸 Lets go girlll 🌸</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body class="bg-gradient-to-br from-pink-50 via-purple-50 to-pink-100 min-h-screen text-gray-700">
+    
+    <div class="container mx-auto px-4 py-8 flex flex-col items-center max-w-3xl">
+      
+      <h1 class="mb-6 hover:scale-105 transition-transform duration-300">
+        🌸 Lets go girlll 🌸
+      </h1>
+
+      <div class="flex flex-col items-center gap-4 mb-8 w-full">
+        <div class="flex flex-wrap justify-center gap-3">
+          <label class="bg-pink-400 hover:bg-pink-500 text-white font-bold py-3 px-6 rounded-full cursor-pointer shadow-lg transition-all hover:-translate-y-1 active:scale-95 flex items-center gap-2">
+            <span>📂</span> Wgraj plik .txt
+            <input type="file" id="fileInput" accept=".txt" class="hidden" />
+          </label>
+          
+          <button onclick="toggleInfo()" class="bg-purple-300 hover:bg-purple-400 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all hover:-translate-y-1 active:scale-95 flex items-center gap-2">
+            <span>❓</span> Jak zrobić plik?
+          </button>
+        </div>
+        
+        <p id="fileName" class="text-pink-600 font-bold bg-white/50 px-4 py-1 rounded-full hidden border border-pink-100 animate-pulse"></p>
+      </div>
+
+      <div id="infoBox" class="info-box shadow-xl mb-8">
+        <h3 class="font-bold text-pink-500 text-xl mb-3 border-b border-pink-100 pb-2">📝 Format pliku (.txt)</h3>
+        <p class="mb-2">Stwórz notatnik i wpisz pytania według wzoru. Każde pytanie oddzielaj <strong>pustą linią (Enter)</strong>.</p>
+        <ul class="list-disc list-inside space-y-1 ml-2 text-sm text-gray-600">
+          <li>Pierwsza linia to <strong>Pytanie</strong>.</li>
+          <li>Kolejne linie to odpowiedzi.</li>
+          <li>Poprawną odpowiedź zacznij od <code>>>></code>.</li>
+          <li>Wyjaśnienie (opcjonalne) zacznij od <code>---</code> na końcu.</li>
+        </ul>
+        
+        <div class="mt-4 bg-gray-50 p-4 rounded-lg border border-gray-200 font-mono text-xs text-gray-500 leading-6">
+          Jakie jest najsłodsze zwierzę?<br>
+          Krokodyl<br>
+          >>> Kotek<br>
+          Pająk<br>
+          --- Kotki są puszyste i mruczą!<br>
+          <br>
+          Czy dzisiaj będzie dobry dzień?<br>
+          >>> Tak<br>
+          Nie
+        </div>
+        <button onclick="toggleInfo()" class="mt-4 text-xs text-pink-400 hover:text-pink-600 underline w-full text-center">Zamknij pomoc</button>
+      </div>
+
+      <div id="app" class="w-full">
+        <div class="bg-white/60 backdrop-blur-md rounded-2xl shadow-xl p-8 border border-white/50 text-center">
+          <p class="text-xl text-pink-400 font-semibold">✨Tam gdzie pliczek, tam pełno księżniczek! A tu nie ma pliczku :c ✨</p>
+          <p class="text-sm text-gray-400 mt-2">Użyj przycisku powyżej, aby rozpocząć i dodać plik z pytaniami.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
